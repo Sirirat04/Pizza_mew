@@ -1,0 +1,280 @@
+
+/* 1. Global & Root Styles */
+.root {
+    -fx-font-family: "Tahoma", Arial, sans-serif;
+    -fx-font-size: 14px;
+    -fx-background-color: #F8F8F8;
+}
+
+/* 2. Top Header & Category Buttons */
+
+.header-pane {
+    -fx-background-color: #9d312e;
+    -fx-padding: 15px;
+    -fx-spacing: 12px;
+}
+
+.header-pane .header-label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 18px;
+}
+
+.btn-category {
+    -fx-background-color: #ffb66b;
+    -fx-text-fill: #153d52;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6px;
+    -fx-padding: 10px 20px;
+    -fx-cursor: hand;
+    -fx-font-size: 14px;
+}
+
+.btn-category-pizza {
+    -fx-background-color: #d1675e;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6px;
+    -fx-padding: 10px 20px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 5, 0.5, 0, 1);
+    -fx-cursor: hand;
+    -fx-font-size: 14px;
+}
+
+.btn-category:hover, .btn-category-pizza:hover {
+    -fx-background-color: #9d312e;
+}
+
+.btn-back {
+    -fx-background-color: #153d52;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6px;
+    -fx-padding: 10px 20px;
+    -fx-font-size: 14px;
+}
+
+/* 3. Center Content (รายการสินค้า) */
+
+.center-content {
+    -fx-padding: 20px;
+}
+
+.header-content {
+    -fx-text-fill: #9d312e;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.instruction-label {
+    -fx-text-fill: #153d52;
+    -fx-font-size: 16px;
+}
+
+.tile-pane-product {
+    -fx-padding: 15px;
+    -fx-background-color: #FFFFFF;
+    -fx-hgap: 15px;
+    -fx-vgap: 15px;
+}
+
+/* --- Product Tile Styles --- */
+.product-tile {
+    -fx-pref-width: 200px;
+    -fx-pref-height: 250px;
+    -fx-border-color: #E0E0E0;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-padding: 10px;
+    -fx-background-color: white;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 8, 0.4, 0, 0);
+    -fx-cursor: hand;
+    -fx-alignment: top-center;
+}
+
+.product-tile-hover {
+    -fx-border-color: #ffb66b;
+    -fx-border-width: 3px;
+    -fx-background-color: #fff8e8;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 12, 0.6, 0, 0);
+}
+
+
+.product-tile .image-view {
+    -fx-alignment: center;
+    -fx-padding: 5px;
+}
+
+
+.product-tile .label-name {
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+    -fx-text-fill: #153d52;
+    -fx-font-size: 15px;
+}
+
+.product-tile .label-price {
+    -fx-font-size: 1.2em;
+    -fx-text-fill: #9d312e;
+    -fx-font-weight: bold;
+}
+
+/* 4. Right Pane (ตะกร้าและสรุปยอด) */
+
+.order-summary-pane {
+    -fx-padding: 20px;
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #EEEEEE;
+    -fx-border-width: 0 0 0 1px;
+}
+
+.cart-header {
+    -fx-text-fill: #d1675e;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+/* ตารางสินค้า */
+.order-table .column-header-background {
+    -fx-background-color: #ffb66b;
+}
+.order-table .column-header .label {
+    -fx-text-fill: #153d52;
+    -fx-font-weight: bold;
+}
+
+/* ปุ่มและอื่นๆ (ใช้ใน FXML) */
+.btn-remove {
+    -fx-background-color: #d1675e;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5px;
+    -fx-cursor: hand;
+    -fx-padding: 8px 15px;
+}
+
+.btn-clear {
+    -fx-background-color: #ffb66b;
+    -fx-text-fill: #153d52;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5px;
+    -fx-cursor: hand;
+    -fx-padding: 8px 15px;
+}
+
+.btn-apply-member {
+    -fx-background-color: #399eb2;
+    -fx-text-fill: white;
+    -fx-background-radius: 5px;
+    -fx-cursor: hand;
+    -fx-padding: 8px 15px;
+}
+
+.btn-register-member {
+    -fx-background-color: #153d52;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5px;
+    -fx-cursor: hand;
+    -fx-padding: 8px 15px;
+}
+
+/* --- Dynamic Styles */
+.promo-active {
+    -fx-font-weight: bold;
+    -fx-text-fill: #399eb2;
+    -fx-background-color: #E6F0F2;
+    -fx-padding: 3px;
+    -fx-border-radius: 3px;
+}
+
+/* ยอดสุทธิ (Total Label)  */
+#totalLabel {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #9d312e;
+}
+
+/* ปุ่มชำระเงิน */
+.btn-checkout {
+    -fx-background-color: #9d312e;
+    -fx-text-fill: white;
+    -fx-font-size: 22px;
+    -fx-font-weight: 900;
+    -fx-background-radius: 12px;
+    -fx-padding: 15px 30px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.4), 10, 0.5, 0, 2);
+}
+
+
+
+/* 5. Receipt Dialog Styles (ใบเสร็จ) */
+
+.receipt-layout {
+    -fx-background-color: white;
+    -fx-font-family: "Tahoma";
+    -fx-border-color: #153d52;
+    -fx-border-width: 1;
+    -fx-border-radius: 5;
+    -fx-font-size: 14px;
+}
+
+.receipt-header {
+    -fx-text-fill: #d1675e;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 10 0;
+}
+
+.receipt-member-info {
+    -fx-font-weight: bold;
+    -fx-text-fill: #399eb2;
+}
+
+/* รายการสินค้า Header */
+.receipt-item-header .label {
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+
+/* สรุปยอดรวม (Summary) */
+.receipt-summary-row {
+    -fx-font-size: 14px;
+}
+
+.receipt-summary-row.summary-bold .label {
+    -fx-font-weight: bold;
+}
+
+.receipt-discount {
+    -fx-text-fill: #399eb2;
+    -fx-font-weight: 800;
+}
+
+.receipt-final-total {
+    -fx-font-size: 16px;
+    -fx-text-fill: white;
+    -fx-font-weight: 900;
+    -fx-background-color: #9d312e;
+    -fx-padding: 10px 15px;
+    -fx-background-radius: 6px;
+    -fx-border-color: #ffb66b;
+    -fx-border-width: 2px;
+    -fx-border-radius: 6px;
+    -fx-min-width: 150px;
+    -fx-alignment: center-right;
+}
+
+
+.receipt-promo-active {
+    -fx-font-weight: bold;
+    -fx-text-fill: #399eb2;
+    -fx-padding: 5 0;
+}
+
+.receipt-footer {
+    -fx-font-size: 14px;
+    -fx-font-weight: normal;
+    -fx-padding: 10 0 0 0;
+}

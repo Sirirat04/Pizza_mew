@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane fx:id="rootPane" prefHeight="650.0" prefWidth="1000.0"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.pizza.controller.MainController"
+            stylesheets="@styles.css">
+
+    <top>
+        <HBox fx:id="categoryMenuBox" alignment="CENTER_LEFT" spacing="15.0" styleClass="header-pane">
+            <children>
+                <Label text="เลือกประเภทสินค้า: " styleClass="header-label" />
+
+                <Button mnemonicParsing="false" onAction="#onAddPizzaClick" text="🍕 พิซซ่า" styleClass="btn-category-pizza" />
+                <Button mnemonicParsing="false" onAction="#onAddSideDishClick" text="🍟 อาหารทานเล่น" styleClass="btn-category" />
+                <Button mnemonicParsing="false" onAction="#onAddBeverageClick" text="🥤 เครื่องดื่ม" styleClass="btn-category" />
+
+                <Region HBox.hgrow="ALWAYS" />
+                <Button fx:id="backButton" mnemonicParsing="false" onAction="#onBackToCategoryClick" text="&lt; กลับหน้าหลัก" visible="false" styleClass="btn-back" />
+            </children>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox alignment="TOP_CENTER" spacing="10.0" styleClass="center-content">
+            <Label fx:id="productHeaderLabel" text="รายการทั้งหมด" styleClass="header-content" />
+
+            <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="scroll-pane-product">
+                <content>
+                    <TilePane fx:id="productTilePane" prefColumns="4" hgap="20" vgap="20"
+                              alignment="TOP_LEFT" styleClass="tile-pane-product" visible="false" />
+                </content>
+            </ScrollPane>
+
+            <Label fx:id="instructionLabel" text="กรุณาเลือกประเภทสินค้าจากแถบด้านบน" styleClass="instruction-label" />
+        </VBox>
+    </center>
+
+    <right>
+        <VBox alignment="TOP_CENTER" spacing="15.0" styleClass="order-summary-pane">
+            <children>
+                <Label text="🛒 ตะกร้าสินค้า" styleClass="cart-header" />
+
+                <TableView fx:id="orderTable" prefHeight="350.0" prefWidth="360.0" styleClass="order-table">
+                    <columns>
+                        <TableColumn fx:id="colName" prefWidth="170.0" text="สินค้า" />
+                        <TableColumn fx:id="colPrice" prefWidth="60.0" text="ราคา" />
+                        <TableColumn fx:id="colQty" prefWidth="50.0" text="จำนวน" />
+                        <TableColumn fx:id="colTotal" prefWidth="80.0" text="รวม" />
+                    </columns>
+                </TableView>
+
+                <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                    <Button mnemonicParsing="false" onAction="#onRemoveItemClick" text="🗑️ ลบรายการที่เลือก" styleClass="btn-remove" />
+                    <Button mnemonicParsing="false" onAction="#onClearOrderClick" text="❌ ล้างทั้งหมด" styleClass="btn-clear" />
+                </HBox>
+
+                <VBox spacing="5.0" styleClass="order-type-box">
+                    <Label text="ประเภทการสั่งซื้อ:" styleClass="order-type-label" />
+                    <HBox spacing="15.0">
+                        <RadioButton fx:id="dineInRadio" text="ทานที่ร้าน" />
+                        <RadioButton fx:id="takeAwayRadio" text="ซื้อกลับบ้าน" />
+                    </HBox>
+                </VBox>
+
+                <Separator prefWidth="200.0" />
+
+                <VBox spacing="10.0" styleClass="member-promo-box">
+                    <children>
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                            <Label text="รหัสสมาชิก:" styleClass="member-label" />
+                            <TextField fx:id="memberIdField" prefWidth="150.0" promptText="กรอก ID สมาชิก" styleClass="member-field" />
+                            <Button mnemonicParsing="false" onAction="#onApplyMemberClick" text="ใช้ส่วนลด" styleClass="btn-apply-member" />
+                            <Button mnemonicParsing="false" onAction="#onClearMemberClick" text="ล้าง" styleClass="btn-clear-member" />
+                        </HBox>
+
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                            <Label fx:id="promoLabel" text="โปรโมชั่น: -" styleClass="promo-label" />
+                            <Button mnemonicParsing="false" onAction="#onRegisterMemberClick" text="สมัครสมาชิกใหม่" styleClass="btn-register-member" />
+                        </HBox>
+
+                        <Separator prefWidth="200.0" />
+
+                        <Label fx:id="totalLabel" text="ยอดสุทธิ: 0.00 บาท" alignment="CENTER_RIGHT"
+                               prefWidth="360.0" styleClass="total-label" />
+
+                        <Button mnemonicParsing="false" onAction="#onCheckoutClick" text="✅ ชำระเงิน"
+                                styleClass="btn-checkout" HBox.hgrow="ALWAYS" maxWidth="Infinity" />
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+    </right>
+</BorderPane>
